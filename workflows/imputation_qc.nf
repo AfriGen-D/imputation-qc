@@ -23,7 +23,9 @@ workflow IMPUTATION_QC {
     if (params.vcf) {
         thresholds_ch = Channel.fromList(params.r2_thresholds)
         FILTER_BY_R2(vcf_ch.combine(thresholds_ch))
-        filtered_ch = FILTER_BY_R2.out.filtered_vcf.collect()
+        // Strip the threshold + tbi tuple components -- only emit VCF paths
+        // (GENERATE_REPORT's `path(filtered_vcfs)` input rejects mixed types)
+        filtered_ch = FILTER_BY_R2.out.filtered_vcf.map { it[1] }.collect()
     } else {
         filtered_ch = Channel.value([])
     }
