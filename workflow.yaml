@@ -1,0 +1,82 @@
+# FedImpute / WES workflow registration manifest.
+#
+# This file is read by the AfriGen-D WES service to register the workflow
+# with the FedImpute UI workflow picker. Same shape as imputationserver2's
+# entry; FedImpute uses these fields to render the "New Job" form.
+
+slug: imputation-qc
+name: Imputation QC
+description: |
+  Post-imputation quality assessment. Upload an imputed VCF (with INFO/R2)
+  and get a one-page report with R² distribution, MAF-stratified R²,
+  and filtered VCFs at standard quality cutoffs (R² >= 0.3, R² >= 0.8).
+
+  Ideal for the "did my imputation work?" step after running Genotype
+  Imputation against any reference panel.
+
+version: 0.1.0
+category: post-imputation
+icon: chart-bar
+
+# Source for the WES service to clone/use
+source:
+  type: git
+  url: https://github.com/AfriGen-D/imputation-qc
+  ref: main
+  main_script: main.nf
+
+# Workflow stages -- consumed by FedImpute's pipeline_steps display so the
+# job page shows "Extract metrics / Plot R² / Plot MAF R² / Filter / Report"
+# instead of opaque process names.
+stages:
+  - id: extract
+    label: Extract Metrics
+    processes: [EXTRACT_METRICS]
+  - id: plot_r2
+    label: R² Distribution
+    processes: [PLOT_R2_DISTRIBUTION]
+  - id: plot_maf
+    label: MAF-stratified R²
+    processes: [PLOT_MAF_STRATIFIED_R2]
+  - id: filter
+    label: Filter by R²
+    processes: [FILTER_BY_R2]
+  - id: report
+    label: Report
+    processes: [GENERATE_REPORT]
+
+# Form fields shown in FedImpute "New Job" UI
+inputs:
+  - name: vcf
+    label: Imputed VCF (.vcf.gz)
+    type: file
+    accept: ['.vcf.gz']
+    required: true
+    help: Output of an imputation run (typically chrN.dose.vcf.gz from Minimac4)
+
+  - name: r2_thresholds
+    label: R² cutoffs for filtered VCFs
+    type: multi_select
+    options:
+      - { value: 0.3, label: 'R² ≥ 0.3 (default downstream cutoff)' }
+      - { value: 0.5, label: 'R² ≥ 0.5' }
+      - { value: 0.8, label: 'R² ≥ 0.8 (fine-mapping)' }
+    default: [0.3, 0.8]
+
+  - name: maf_bins
+    label: MAF bin breakpoints
+    type: text
+    default: '0.001,0.01,0.05'
+    help: Comma-separated AF values; bins formed from 0 to 0.5
+
+  - name: project
+    label: Project name
+    type: text
+    required: true
+    default: imputation-qc
+
+# Resource hints for k8s scheduler
+resources:
+  cpus: 2
+  memory: 4G
+  walltime: 30m
