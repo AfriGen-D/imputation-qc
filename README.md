@@ -81,6 +81,16 @@ EXTRACT_METRICS → PLOT_R2_DISTRIBUTION ┐
 
 Stage labels for the FedImpute pipeline_steps display are in `workflow.yaml`.
 
+## Tutorial / hands-on companion
+
+For workshop and teaching use, a Jupyter notebook walks through the same R² distribution analysis step-by-step:
+
+```
+notebooks/plot_r2_distribution.ipynb
+```
+
+Same data, same output figure, same defaults — but executed cell-by-cell so students can see exactly what's happening. Use the pipeline for production runs; use the notebook for learning.
+
 ## License
 
 MIT (placeholder — match the parent AfriGen-D org policy).
