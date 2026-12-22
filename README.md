@@ -45,6 +45,12 @@ nextflow run AfriGen-D/imputation-qc \
     -profile k8s
 ```
 
+### Unit tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 ### Smoke test
 
 ```bash
@@ -55,7 +61,7 @@ nextflow run main.nf -profile test,docker
 
 ```
 results/
-├── metrics.tsv                    # CHROM/POS/REF/ALT/AF/R2/IMPUTED per variant
+├── metrics.tsv                    # CHROM/POS/REF/ALT/AF/R2/IMPUTED (1 = not genotyped)
 ├── qc_summary.txt                 # mean R², counts at each cutoff
 ├── r2_distribution.png            # histogram + 0.3 cutoff line
 ├── maf_stratified_r2.png          # boxplot per MAF bin
