@@ -1,6 +1,7 @@
 process PLOT_MAF_STRATIFIED_R2 {
 
     label 'plotting'
+    container params.plot_container
     publishDir params.output, mode: 'copy', pattern: "maf_stratified_r2.png"
     publishDir params.output, mode: 'copy', pattern: "maf_stratified_r2.tsv"
 

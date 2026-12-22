@@ -1,6 +1,7 @@
 process PLOT_R2_DISTRIBUTION {
 
     label 'plotting'
+    container params.plot_container
     publishDir params.output, mode: 'copy', pattern: "r2_distribution.png"
 
     input:
