@@ -21,7 +21,11 @@ workflow IMPUTATION_QC {
 
     // Filtering only makes sense when we have the actual VCF
     if (params.vcf) {
-        thresholds_ch = Channel.fromList(params.r2_thresholds)
+        // A list from a config file, or a string such as '0.3,0.8' from the command line
+        thresholds = params.r2_thresholds instanceof List
+            ? params.r2_thresholds
+            : params.r2_thresholds.toString().tokenize(', []').collect { it as BigDecimal }
+        thresholds_ch = Channel.fromList(thresholds)
         FILTER_BY_R2(vcf_ch.combine(thresholds_ch))
         // Strip the threshold + tbi tuple components -- only emit VCF paths
         // (GENERATE_REPORT's `path(filtered_vcfs)` input rejects mixed types)
